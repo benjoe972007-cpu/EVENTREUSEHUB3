@@ -1,9 +1,1225 @@
-<HTML>
-<HEAD><TITLE >
-    THIS IS MY FIRST WEBSITE
-    </TITLE>
-    </HEAD>
-<BODY>
-    HI, I AM A WEB DEVELOPER
-</BODY>
-</HTML>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Reuse Hub | Celebrate More, Waste Less</title>
+
+<style>
+:root {
+    --pink: #e98aaf;
+    --dark-pink: #c95685;
+    --light-pink: #fff0f5;
+    --white: #ffffff;
+    --dark: #30252b;
+    --grey: #777078;
+    --border: #f0dce5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #fffafd;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button, a { cursor: pointer; }
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 16px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #0000000c;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--dark-pink);
+    white-space: nowrap;
+}
+
+.logo span { color: var(--dark); }
+
+nav {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+nav a {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover { color: var(--dark-pink); }
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--dark-pink);
+    color: white;
+    transition: .2s;
+}
+
+.btn:hover { background: #ad3f70; }
+
+.btn-outline {
+    background: white;
+    color: var(--dark-pink);
+    border: 1px solid var(--dark-pink);
+}
+
+.btn-outline:hover {
+    background: var(--light-pink);
+}
+
+.small-btn {
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 510px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    background:
+      linear-gradient(90deg, #fff0f5 5%, #fff0f5e8 45%, #fff0f520),
+      url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3")
+      center/cover;
+}
+
+.hero-content { max-width: 560px; }
+
+.tag {
+    display: inline-block;
+    background: #fbdce9;
+    color: #a93d6a;
+    border-radius: 30px;
+    padding: 7px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 57px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h1 span { color: var(--dark-pink); }
+
+.hero p {
+    color: #62545b;
+    margin-bottom: 28px;
+    max-width: 470px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 75px 7%;
+    scroll-margin-top: 75px;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-heading p { color: var(--grey); }
+
+.pink-text { color: var(--dark-pink); }
+
+/* CATEGORY */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.category {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 12px;
+    transition: .2s;
+    cursor: pointer;
+}
+
+.category:hover {
+    transform: translateY(-5px);
+    background: var(--light-pink);
+}
+
+.category .emoji { font-size: 35px; }
+.category h3 { margin-top: 10px; font-size: 16px; }
+.category p { color: var(--grey); font-size: 12px; }
+
+/* BROWSE ITEMS */
+
+.browse { background: #fff5f8; }
+
+.search-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 850px;
+    margin: 0 auto 25px;
+}
+
+.search-area input,
+.search-area select {
+    flex: 1;
+    min-width: 170px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 25px;
+}
+
+.filter {
+    background: white;
+    color: #555;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 8px 17px;
+    font-size: 13px;
+}
+
+.filter.active, .filter:hover {
+    background: var(--dark-pink);
+    color: white;
+}
+
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.item-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.item-card img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+}
+
+.item-info { padding: 17px; }
+
+.item-info h3 { margin-bottom: 5px; }
+
+.item-info p {
+    color: var(--grey);
+    font-size: 13px;
+}
+
+.item-price {
+    color: var(--dark-pink);
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.item-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.item-actions button { flex: 1; }
+
+.item-type {
+    display: inline-block;
+    background: var(--light-pink);
+    color: #a83f6c;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+}
+
+/* HOW IT WORKS */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.step {
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.step-number {
+    color: var(--dark-pink);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.step h3 { margin: 10px 0; }
+.step p { color: var(--grey); font-size: 13px; }
+
+/* LIST ITEMS */
+
+.list-section {
+    background: var(--light-pink);
+}
+
+.content-box {
+    background: white;
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline-color: var(--pink);
+    background: white;
+}
+
+.full { grid-column: 1 / -1; }
+
+/* PLANNER AND KITS */
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.tool-card {
+    padding: 27px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.tool-card h3 { margin-bottom: 15px; }
+
+.tool-card button { margin-top: 10px; }
+
+.result {
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--light-pink);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* CREDITS */
+
+.credit-section { background: #fff5f8; }
+
+.credit-card {
+    background: linear-gradient(120deg, #d96898, #f0a9c5);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+.credit-card h3 { font-size: 25px; }
+
+.credit-card .points {
+    font-size: 45px;
+    font-weight: bold;
+    margin: 10px;
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.contact-info p { margin: 15px 0; color: var(--grey); }
+
+/* FOOTER */
+
+footer {
+    background: #30252b;
+    color: white;
+    padding: 40px 7%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #e3cbd5;
+    margin-top: 10px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #00000080;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 17px;
+    top: 10px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.hidden { display: none; }
+
+.notice {
+    font-size: 12px;
+    color: var(--grey);
+    margin-top: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    header { flex-wrap: wrap; }
+    nav { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; }
+    .item-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 600px) {
+    header { justify-content: center; }
+    nav { gap: 12px; }
+    nav a { font-size: 12px; }
+    .hero { padding: 75px 7%; }
+    .categories { grid-template-columns: repeat(2, 1fr); }
+    .item-grid, .steps, .tool-grid, .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-grid { grid-template-columns: 1fr; }
+    .full { grid-column: auto; }
+    section { padding: 55px 6%; }
+    .section-heading h2 { font-size: 26px; }
+    .header-buttons { justify-content: center; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">Event Reuse <span>Hub.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#browse">Browse</a>
+        <a href="#how">How It Works</a>
+        <a href="#planner">Planner</a>
+        <a href="#credits">Credits</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-buttons">
+        <button class="btn btn-outline small-btn"
+                onclick="openModal('login')">Login</button>
+        <button class="btn small-btn"
+                onclick="openModal('register')">Sign Up</button>
+    </div>
+</header>
+
+<!-- HERO -->
+
+<main>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">A smarter way to celebrate</div>
+
+        <h1>Celebrate More.<br>
+            <span>Waste Less.</span>
+        </h1>
+
+        <p>
+            Discover, rent, share, buy and donate reusable
+            event decorations. Give beautiful decorations
+            another life with Event Reuse Hub.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#browse" class="btn">Explore Decorations</a>
+            <a href="#list" class="btn btn-outline">List Your Items</a>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section>
+    <div class="section-heading">
+        <h2>Explore by <span class="pink-text">Category</span></h2>
+        <p>Find reusable decorations for every special occasion.</p>
+    </div>
+
+    <div class="categories">
+        <div class="category" onclick="chooseCategory('Wedding')">
+            <div class="emoji">💍</div>
+            <h3>Wedding</h3>
+            <p>Wedding decorations and accessories</p>
+        </div>
+
+        <div class="category" onclick="chooseCategory('Birthday')">
+            <div class="emoji">🎂</div>
+            <h3>Birthday</h3>
+            <p>Birthday party decorations</p>
+        </div>
+
+        <div class="category" onclick="chooseCategory('Religious')">
+            <div class="emoji">🕯️</div>
+            <h3>Religious Events</h3>
+            <p>Religious function decorations</p>
+        </div>
+
+        <div class="category" onclick="chooseCategory('School')">
+            <div class="emoji">🎓</div>
+            <h3>School Events</h3>
+            <p>School functions and celebrations</p>
+        </div>
+    </div>
+</section>
+
+<!-- BROWSE -->
+
+<section class="browse" id="browse">
+    <div class="section-heading">
+        <h2>Discover Reusable <span class="pink-text">Items</span></h2>
+        <p>Search for decorations and find something perfect
+        for your next event.</p>
+    </div>
+
+    <div class="search-area">
+        <input type="text" id="search"
+               placeholder="Search decorations..."
+               oninput="filterItems()">
+
+        <select id="location" onchange="filterItems()">
+            <option value="">All Districts</option>
+            <option>Colombo</option>
+            <option>Vavuniya</option>
+            <option>Jaffna</option>
+            <option>Kandy</option>
+            <option>Gampaha</option>
+        </select>
+
+        <select id="type" onchange="filterItems()">
+            <option value="">All Options</option>
+            <option>Rent</option>
+            <option>Share</option>
+            <option>Sell</option>
+            <option>Donate</option>
+        </select>
+    </div>
+
+    <div class="filters">
+        <button class="filter active" onclick="chooseCategory('All')">All</button>
+        <button class="filter" onclick="chooseCategory('Wedding')">Wedding</button>
+        <button class="filter" onclick="chooseCategory('Birthday')">Birthday</button>
+        <button class="filter" onclick="chooseCategory('Religious')">Religious</button>
+        <button class="filter" onclick="chooseCategory('School')">School</button>
+    </div>
+
+    <div class="item-grid" id="itemGrid">
+
+        <article class="item-card" data-name="wedding flower backdrop"
+            data-category="Wedding" data-type="Rent" data-location="Colombo">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552"
+                 alt="Wedding decoration">
+            <div class="item-info">
+                <span class="item-type">Wedding</span>
+                <h3>Wedding Flower Backdrop</h3>
+                <p>Location: Colombo</p>
+                <div class="item-price">LKR 5,000 / day</div>
+                <div class="item-actions">
+                    <button class="btn small-btn"
+                    onclick="contactOwner('Wedding Flower Backdrop')">
+                    Contact Owner</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="item-card" data-name="birthday balloon decoration"
+            data-category="Birthday" data-type="Rent" data-location="Vavuniya">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d"
+                 alt="Birthday decoration">
+            <div class="item-info">
+                <span class="item-type">Birthday</span>
+                <h3>Birthday Balloon Set</h3>
+                <p>Location: Vavuniya</p>
+                <div class="item-price">LKR 2,500 / day</div>
+                <div class="item-actions">
+                    <button class="btn small-btn"
+                    onclick="contactOwner('Birthday Balloon Set')">
+                    Contact Owner</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="item-card" data-name="event table decoration"
+            data-category="School" data-type="Share" data-location="Jaffna">
+            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3"
+                 alt="Event table decoration">
+            <div class="item-info">
+                <span class="item-type">School</span>
+                <h3>Event Table Decorations</h3>
+                <p>Location: Jaffna</p>
+                <div class="item-price">Available for sharing</div>
+                <div class="item-actions">
+                    <button class="btn small-btn"
+                    onclick="contactOwner('Event Table Decorations')">
+                    Contact Owner</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="item-card" data-name="stage backdrop"
+            data-category="Religious" data-type="Donate" data-location="Kandy">
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3"
+                 alt="Stage decoration">
+            <div class="item-info">
+                <span class="item-type">Religious</span>
+                <h3>Stage Backdrop</h3>
+                <p>Location: Kandy</p>
+                <div class="item-price">Free donation</div>
+                <div class="item-actions">
+                    <button class="btn small-btn"
+                    onclick="contactOwner('Stage Backdrop')">
+                    Contact Owner</button>
+                </div>
+            </div>
+        </article>
+
+    </div>
+    <p id="noResults" class="notice hidden" style="text-align:center">
+        No items found. Try another search.
+    </p>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section id="how">
+    <div class="section-heading">
+        <h2>How Event Reuse Hub <span class="pink-text">Works</span></h2>
+        <p>A simple way to make event materials useful again.</p>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">01</div>
+            <h3>Explore</h3>
+            <p>Browse reusable decorations and event materials.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">02</div>
+            <h3>Connect</h3>
+            <p>Contact item owners and discuss your requirements.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">03</div>
+            <h3>Reuse</h3>
+            <p>Rent, share, purchase or receive donated items.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">04</div>
+            <h3>Return & Share</h3>
+            <p>Return rented items and help others reuse materials.</p>
+        </div>
+    </div>
+</section>
+
+<!-- LIST YOUR ITEMS -->
+
+<section class="list-section" id="list">
+    <div class="section-heading">
+        <h2>Give Your Decorations a <span class="pink-text">New Life</span></h2>
+        <p>Have unused event decorations? List them and connect
+        with people who need them.</p>
+    </div>
+
+    <div class="content-box">
+        <h3>List Your Item</h3>
+        <br>
+
+        <form id="listingForm">
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Item Name</label>
+                    <input required placeholder="Enter decoration name">
+                </div>
+
+                <div class="field">
+                    <label>Category</label>
+                    <select required>
+                        <option value="">Choose category</option>
+                        <option>Wedding</option>
+                        <option>Birthday</option>
+                        <option>Religious</option>
+                        <option>School</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>District</label>
+                    <input required placeholder="Your district">
+                </div>
+
+                <div class="field">
+                    <label>Availability</label>
+                    <select required>
+                        <option>Rent</option>
+                        <option>Share</option>
+                        <option>Sell</option>
+                        <option>Donate</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Price (LKR)</label>
+                    <input type="number" min="0" placeholder="Enter price">
+                </div>
+
+                <div class="field">
+                    <label>Contact Number</label>
+                    <input type="tel" required placeholder="Phone number">
+                </div>
+
+                <div class="field full">
+                    <label>Item Description</label>
+                    <textarea rows="3" placeholder="Describe your item"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label>Item Image</label>
+                    <input type="file" accept="image/*">
+                </div>
+
+            </div>
+
+            <button class="btn" type="submit">Submit Item</button>
+            <p class="notice">Demo form only. Items are not yet saved
+            to a shared online marketplace.</p>
+        </form>
+    </div>
+</section>
+
+<!-- EVENT PLANNER -->
+
+<section id="planner">
+    <div class="section-heading">
+        <h2>Event-Based <span class="pink-text">Decoration Planner</span></h2>
+        <p>Plan your decoration needs according to your event.</p>
+    </div>
+
+    <div class="tool-grid">
+        <div class="tool-card">
+            <h3>Plan Your Event</h3>
+
+            <div class="field">
+                <label>Event Type</label>
+                <select id="eventType">
+                    <option>Wedding</option>
+                    <option>Birthday</option>
+                    <option>Religious Function</option>
+                    <option>School Event</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Number of Guests</label>
+                <input type="number" id="guests"
+                       min="1" placeholder="Number of guests">
+            </div>
+
+            <div class="field">
+                <label>Event Date</label>
+                <input type="date" id="eventDate">
+            </div>
+
+            <button class="btn" onclick="planEvent()">Create Plan</button>
+            <div id="plannerResult" class="result hidden"></div>
+        </div>
+
+        <!-- EVENT KIT -->
+
+        <div class="tool-card">
+            <h3>Complete Event Kit Builder</h3>
+            <p>Select the decorations you need.</p>
+            <br>
+
+            <label><input type="checkbox" value="Backdrop"> Backdrop</label><br>
+            <label><input type="checkbox" value="Flowers"> Flowers</label><br>
+            <label><input type="checkbox" value="Table Decorations"> Table Decorations</label><br>
+            <label><input type="checkbox" value="Lighting"> Lighting</label><br>
+            <label><input type="checkbox" value="Welcome Board"> Welcome Board</label><br>
+            <label><input type="checkbox" value="Chairs"> Chairs</label><br>
+
+            <button class="btn" onclick="buildKit()">Build My Event Kit</button>
+            <div id="kitResult" class="result hidden"></div>
+        </div>
+    </div>
+</section>
+
+<!-- REUSE CREDIT -->
+
+<section class="credit-section" id="credits">
+    <div class="section-heading">
+        <h2>Reuse Return <span class="pink-text">Credit System</span></h2>
+        <p>Encouraging people to contribute, share and reuse.</p>
+    </div>
+
+    <div class="credit-card">
+        <h3>Every Reuse Makes a Difference!</h3>
+        <p>Contribute reusable items and earn credits
+        according to the platform's credit rules.</p>
+
+        <div class="points" id="creditPoints">0</div>
+        <p>Your Demo Credits</p>
+
+        <button class="btn btn-outline"
+                onclick="showCreditInfo()">How Credits Work</button>
+        <div id="creditInfo" class="notice hidden"
+             style="color:white">
+            Credits are awarded after a qualifying contribution
+            is verified. This is a demonstration, not a real
+            credit transaction.
+        </div>
+    </div>
+</section>
+
+<!-- POST EVENT REUSE -->
+
+<section>
+    <div class="section-heading">
+        <h2>Keep the Reuse <span class="pink-text">Going</span></h2>
+        <p>Finished your event? Connect your decorations
+        with someone planning their next occasion.</p>
+    </div>
+
+    <div class="content-box" style="text-align:center">
+        <h3>Post-Event Reuse Connection</h3>
+        <p>Help your decorations find their next event instead
+        of leaving them unused in storage.</p>
+        <br>
+        <a href="#list" class="btn">Share Your Decorations</a>
+    </div>
+</section>
+
+<!-- MULTI OWNER -->
+
+<section style="background:#fff5f8">
+    <div class="section-heading">
+        <h2>Multi-Owner <span class="pink-text">Collection Coordination</span></h2>
+        <p>Find different decorations from different owners
+        to complete your event requirements.</p>
+    </div>
+
+    <div class="content-box" style="text-align:center">
+        <h3>One Event. Multiple Owners. More Reuse.</h3>
+        <p>Customers can coordinate with several item owners
+        to collect the decorations they need for one event.</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <div class="section-heading">
+        <h2>Let's <span class="pink-text">Connect</span></h2>
+        <p>Have questions? Get in touch with Event Reuse Hub.</p>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h3>Event Reuse Hub</h3>
+            <p>📍 Sri Lanka</p>
+            <p>📧 Your official email address</p>
+            <p>📞 Your contact number</p>
+            <p>Celebrate More. Waste Less.</p>
+        </div>
+
+        <form id="contactForm">
+            <div class="field">
+                <label>Your Name</label>
+                <input required placeholder="Your name">
+            </div>
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" required placeholder="Your email">
+            </div>
+            <div class="field">
+                <label>Message</label>
+                <textarea rows="4" required placeholder="Your message"></textarea>
+            </div>
+            <button class="btn" type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h2>Event Reuse Hub.</h2>
+            <p>Making celebrations more affordable and reusable.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <p><a href="#home">Home</a></p>
+            <p><a href="#browse">Browse Items</a></p>
+            <p><a href="#list">List Your Items</a></p>
+            <p><a href="#contact">Contact Us</a></p>
+        </div>
+    </div>
+    <hr style="margin:25px 0;border-color:#66545e">
+    <p>© 2026 Event Reuse Hub. All Rights Reserved.</p>
+</footer>
+
+<!-- LOGIN / REGISTER MODAL -->
+
+<div class="modal" id="accountModal">
+    <div class="modal-box">
+        <span class="close" onclick="closeModal()">×</span>
+
+        <h2 id="modalTitle">Login</h2>
+        <br>
+
+        <form id="accountForm">
+            <div id="nameField" class="field hidden">
+                <label>Full Name</label>
+                <input id="userName" placeholder="Your full name">
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input id="userEmail" type="email"
+                       required placeholder="Your email">
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input id="userPassword" type="password"
+                       required placeholder="Password">
+            </div>
+
+            <button class="btn" type="submit" style="width:100%">
+                Continue
+            </button>
+        </form>
+
+        <p class="notice">
+            Account interface demonstration. Secure authentication
+            requires a backend service.
+        </p>
+    </div>
+</div>
+
+<script>
+
+/* CATEGORY FILTER */
+
+let selectedCategory = "All";
+
+function chooseCategory(category) {
+    selectedCategory = category;
+
+    document.querySelectorAll(".filter").forEach(btn => {
+        btn.classList.toggle(
+            "active",
+            btn.textContent.trim() === category
+        );
+    });
+
+    filterItems();
+    document.getElementById("browse").scrollIntoView();
+}
+
+/* SEARCH AND FILTER */
+
+function filterItems() {
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const location = document.getElementById("location")
+        .value;
+
+    const type = document.getElementById("type").value;
+
+    let count = 0;
+
+    document.querySelectorAll(".item-card").forEach(card => {
+        const name = card.dataset.name;
+        const category = card.dataset.category;
+        const itemType = card.dataset.type;
+        const itemLocation = card.dataset.location;
+
+        const match =
+            (name.includes(search) || category.toLowerCase().includes(search)) &&
+            (selectedCategory === "All" || category === selectedCategory) &&
+            (!location || itemLocation === location) &&
+            (!type || itemType === type);
+
+        card.style.display = match ? "block" : "none";
+
+        if (match) count++;
+    });
+
+    document.getElementById("noResults")
+        .classList.toggle("hidden", count !== 0);
+}
+
+/* CONTACT OWNER */
+
+function contactOwner(item) {
+    alert("You selected: " + item +
+    "\nOwner contact details will be available when the marketplace backend is connected.");
+}
+
+/* LISTING FORM */
+
+document.getElementById("listingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Thank you! Your listing form has been submitted in this demo.");
+    this.reset();
+});
+
+/* CONTACT FORM */
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Thank you for contacting Event Reuse Hub!");
+    this.reset();
+});
+
+/* EVENT PLANNER */
+
+function planEvent() {
+    const event = document.getElementById("eventType").value;
+    const guests = Number(document.getElementById("guests").value);
+    const date = document.getElementById("eventDate").value;
+
+    if (!guests || guests < 1 || !date) {
+        alert("Please enter the number of guests and event date.");
+        return;
+    }
+
+    const result = document.getElementById("plannerResult");
+
+    result.innerHTML = `
+        <h3>Your Event Plan</h3>
+        <p>Event: ${event}</p>
+        <p>Guests: ${guests}</p>
+        <p>Date: ${date}</p>
+        <p>Next step: Browse decorations that match your event.</p>
+        <a href="#browse" class="btn small-btn">Browse Items</a>
+    `;
+
+    result.classList.remove("hidden");
+}
+
+/* EVENT KIT BUILDER */
+
+function buildKit() {
+    const selected = [...document.querySelectorAll(
+        '.tool-card input[type="checkbox"]:checked'
+    )].map(input => input.value);
+
+    const result = document.getElementById("kitResult");
+
+    if (selected.length === 0) {
+        alert("Please select at least one decoration.");
+        return;
+    }
+
+    result.innerHTML = `
+        <h3>Your Event Kit</h3>
+        <p>${selected.join(", ")}</p>
+        <p>Browse the marketplace to find these items.</p>
+        <a href="#browse" class="btn small-btn">Find Items</a>
+    `;
+
+    result.classList.remove("hidden");
+}
+
+/* CREDIT INFORMATION */
+
+function showCreditInfo() {
+    document.getElementById("creditInfo")
+        .classList.toggle("hidden");
+}
+
+/* ACCOUNT MODAL */
+
+let accountMode = "login";
+
+function openModal(mode) {
+    accountMode = mode;
+
+    document.getElementById("accountModal").style.display = "flex";
+
+    document.getElementById("modalTitle").textContent =
+        mode === "login" ? "Welcome Back!" : "Create Your Account";
+
+    document.getElementById("nameField")
+        .classList.toggle("hidden", mode === "login");
+}
+
+function closeModal() {
+    document.getElementById("accountModal").style.display = "none";
+}
+
+document.getElementById("accountForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("This is an account interface demo. Real registration and login will be added using a secure backend.");
+
+    this.reset();
+    closeModal();
+});
+
+window.onclick = function(e) {
+    if (e.target === document.getElementById("accountModal")) {
+        closeModal();
+    }
+};
+
+</script>
+
+</body>
+</html>
