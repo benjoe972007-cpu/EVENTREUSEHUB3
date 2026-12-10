@@ -1,28 +1,435 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | Event Reuse Hub</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Event Reuse Hub</title>
+
+<style>
+:root {
+    --pink: #e98aaf;
+    --dark-pink: #c95685;
+    --light-pink: #fff0f5;
+    --white: #ffffff;
+    --dark: #30252b;
+    --grey: #777078;
+    --border: #f0dce5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffafa;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #00000010;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.logo span {
+    color: var(--dark-pink);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--dark-pink);
+}
+
+/* GENERAL */
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+section {
+    padding: 55px 0;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--dark-pink);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--grey);
+    margin-bottom: 30px;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #fff0f5, #fce0eb);
+    padding: 55px 6%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: var(--grey);
+    margin-bottom: 20px;
+}
+
+.hero img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+/* CONTACT CARDS */
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.contact-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 28px 20px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px #00000008;
+}
+
+.contact-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: var(--light-pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 15px;
+}
+
+.contact-card h3 {
+    color: var(--dark-pink);
+    margin-bottom: 8px;
+}
+
+.contact-card p {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+/* GET INVOLVED */
+
+.involved {
+    background: var(--light-pink);
+}
+
+.involved-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.involved-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid var(--border);
+}
+
+.involved-card .symbol {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.involved-card h3 {
+    color: var(--dark-pink);
+    margin-bottom: 8px;
+}
+
+.involved-card p {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+/* FORM */
+
+.form-section {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.form-info {
+    background: linear-gradient(140deg, #d96898, #efa9c5);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+}
+
+.form-info h2 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.form-info p {
+    margin-bottom: 18px;
+}
+
+.form-info .big-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.form-box {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.form-box h2 {
+    color: var(--dark-pink);
+    margin-bottom: 8px;
+}
+
+.form-box > p {
+    color: var(--grey);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 13px 0 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background: #fffafd;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--pink);
+}
+
+.demo-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    background: var(--dark-pink);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.demo-btn:hover {
+    background: #ad3e6c;
+}
+
+.demo-note {
+    background: #fff0f5;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px;
+    margin-top: 15px;
+    font-size: 13px;
+    color: var(--grey);
+    text-align: center;
+}
+
+/* NEXT STEPS */
+
+.next-steps {
+    background: #fff5f8;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.next-steps h2 {
+    color: var(--dark-pink);
+    margin-bottom: 12px;
+}
+
+.next-steps p {
+    color: var(--grey);
+    max-width: 700px;
+    margin: auto;
+}
+
+/* DISCLAIMER */
+
+.notice {
+    background: #fff0f5;
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--grey);
+    margin-top: 30px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #30252b;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+footer span {
+    color: #f3a8c5;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+    .hero,
+    .form-section {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-cards,
+    .involved-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero img {
+        height: 230px;
+    }
+
+    .contact-cards,
+    .involved-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    .form-box,
+    .form-info {
+        padding: 22px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-<header>
-    <div class="logo">
-        <img src="event%20reuse%20hub%20logo.jpeg" alt="Logo">
-        Event Reuse <span>Hub.</span>
-    </div>
+<!-- HEADER -->
 
+<header>
+ <div class="logo">
+    <img src="event reuse hub logo.jpeg" alt="Logo">
+    Event Reuse <span>Hub.</span>
+</div>
     <nav>
-        <a href="index.html">Home</a>
-        <a href="items.html">Browse Items</a>
-        <a href="how-it-works.html">How It Works</a>
-        <a href="why-us.html">Why Choose Us</a>
-        <a href="planner.html">Planner</a>
-        <a href="credits.html">Credits</a>
-        <a href="contact.html">Contact</a>
-    </nav>
+    <a href="index.html">Home</a>
+    <a href="items.html">Browse Items</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="why-us.html">Why Choose Us</a>
+    <a href="planner.html">Planner</a>
+    <a href="credits.html">Credits</a>
+    <a href="contact.html">Contact</a>
+</nav>
 
     <div class="header-buttons">
         <button class="btn btn-outline small-btn"
@@ -32,49 +439,228 @@
     </div>
 </header>
 
-<main>
-    <h2>Contact Event Reuse Hub</h2>
+<!-- HERO -->
 
-    <p>
-        Thank you for visiting Event Reuse Hub.
-        This is a student business concept created for an assignment.
-        It is not currently a live business.
-    </p>
+<div class="hero">
+    <div>
+        <h1>Let's Connect!</h1>
 
-    <h3>Get Involved</h3>
+        <p>
+            Have an idea, want to share reusable decorations,
+            or interested in the Event Reuse Hub concept?
+            We welcome your interest in making celebrations
+            more resourceful and sustainable.
+        </p>
 
-    <p>
-        Our proposed platform aims to connect people who want to
-        rent, share, sell or donate reusable event decorations.
-    </p>
+        <p><strong>Connect • Share • Reuse.</strong></p>
+    </div>
 
-    <h3>Contact Form – Demonstration Only</h3>
+    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80"
+         alt="Beautiful event celebration">
+</div>
 
-    <p>
-        This form is for website demonstration purposes only.
-        It does not send, save or collect any information.
-    </p>
+<!-- CONTACT OPTIONS -->
 
-    <form onsubmit="alert('This is a demonstration form. No information has been sent or saved.'); return false;">
+<section>
+    <div class="container">
 
-        <label for="name">Your Name:</label><br>
-        <input type="text" id="name" placeholder="Enter your name"><br><br>
+        <h2 class="section-title">Get in Touch</h2>
 
-        <label for="email">Email Address:</label><br>
-        <input type="email" id="email" placeholder="Enter your email"><br><br>
+        <p class="section-subtitle">
+            There are different ways to become part of the reuse idea.
+        </p>
 
-        <label for="message">Your Message:</label><br>
-        <textarea id="message" rows="5" placeholder="Write your message"></textarea><br><br>
+        <div class="contact-cards">
 
-        <button type="submit">Submit Demo</button>
+            <div class="contact-card">
+                <div class="contact-icon">💡</div>
+                <h3>Share an Idea</h3>
+                <p>
+                    Share suggestions that could improve
+                    the Event Reuse Hub concept.
+                </p>
+            </div>
 
-    </form>
+            <div class="contact-card">
+                <div class="contact-icon">🎀</div>
+                <h3>Share Decorations</h3>
+                <p>
+                    Think about decorations and materials
+                    that could be reused by others.
+                </p>
+            </div>
 
-</main>
+            <div class="contact-card">
+                <div class="contact-icon">🤝</div>
+                <h3>Get Involved</h3>
+                <p>
+                    Learn about the proposed idea and
+                    how different people could participate.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- GET INVOLVED -->
+
+<section class="involved">
+    <div class="container">
+
+        <h2 class="section-title">Be Part of the Reuse Movement</h2>
+
+        <p class="section-subtitle">
+            Everyone can contribute to giving event materials another use.
+        </p>
+
+        <div class="involved-grid">
+
+            <div class="involved-card">
+                <div class="symbol">🏡</div>
+                <h3>Families</h3>
+                <p>
+                    Reuse decorations from birthdays,
+                    weddings and family celebrations.
+                </p>
+            </div>
+
+            <div class="involved-card">
+                <div class="symbol">🏫</div>
+                <h3>Schools</h3>
+                <p>
+                    Share decorations and materials
+                    used for school events.
+                </p>
+            </div>
+
+            <div class="involved-card">
+                <div class="symbol">🎉</div>
+                <h3>Event Organisers</h3>
+                <p>
+                    Explore reusable options for
+                    different types of celebrations.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT FORM -->
+
+<section>
+    <div class="container">
+
+        <h2 class="section-title">Send Us a Message</h2>
+
+        <p class="section-subtitle">
+            Use this sample form to explore how a contact section could work.
+        </p>
+
+        <div class="form-section">
+
+            <div class="form-info">
+                <div class="big-icon">💌</div>
+
+                <h2>We Would Love to Hear From You!</h2>
+
+                <p>
+                    Your ideas and suggestions can help shape
+                    the proposed Event Reuse Hub concept.
+                </p>
+
+                <p>
+                    Whether you are an item owner, event organiser
+                    or someone interested in reuse, your thoughts matter.
+                </p>
+
+                <p><strong>Celebrate More. Waste Less.</strong></p>
+            </div>
+
+            <div class="form-box">
+
+                <h2>Contact Form</h2>
+
+                <p>
+                    Complete the sample fields below to see
+                    how a contact form is organised.
+                </p>
+
+                <form onsubmit="return false;">
+
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name"
+                           placeholder="Enter your name">
+
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="Enter your email">
+
+                    <label for="interest">Your Interest</label>
+                    <select id="interest">
+                        <option value="">Select an option</option>
+                        <option>Sharing Decorations</option>
+                        <option>Finding Reusable Items</option>
+                        <option>Event Planning</option>
+                        <option>General Suggestions</option>
+                    </select>
+
+                    <label for="message">Your Message</label>
+                    <textarea id="message"
+                              placeholder="Write your message here..."></textarea>
+
+                    <button type="button" class="demo-btn">
+                        Send Message (Demo Only)
+                    </button>
+
+                </form>
+
+                <div class="demo-note">
+                    <strong>Demo Form:</strong>
+                    This form is for website demonstration only.
+                    It does not send, store or collect information.
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- WHAT HAPPENS NEXT -->
+
+<section>
+    <div class="container">
+
+        <div class="next-steps">
+
+            <h2>What Happens Next?</h2>
+
+            <p>
+                In a future working version of Event Reuse Hub,
+                users could contact the platform, share their interests
+                and receive information about available reuse opportunities.
+                This website currently demonstrates the proposed idea only.
+            </p>
+
+        </div>
+
+        <div class="notice">
+            <strong>Student Project Concept:</strong>
+            Event Reuse Hub is a proposed business idea created for an assignment.
+            It is not currently a live booking, rental or contact service.
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
 
 <footer>
-    <p>Event Reuse Hub – Student Concept Website</p>
+    <h3>Event Reuse <span>Hub.</span></h3>
     <p>Celebrate More. Waste Less.</p>
+    <p>Give your decorations a second celebration!</p>
 </footer>
 
 </body>
