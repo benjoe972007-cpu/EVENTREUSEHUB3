@@ -52,17 +52,27 @@
 <body>
 
 <header>
-    <h1>Event Reuse Hub</h1>
-    <p>Celebrate More. Waste Less.</p>
+    <div class="logo">
+        <img src="event%20reuse%20hub%20logo.jpeg" alt="Logo">
+        Event Reuse <span>Hub.</span>
+    </div>
+
     <nav>
         <a href="index.html">Home</a>
         <a href="items.html">Browse Items</a>
         <a href="how-it-works.html">How It Works</a>
         <a href="why-us.html">Why Choose Us</a>
-        <a href="planner.html">Event Planner</a>
-        <a href="credits.html">Reuse Credits</a>
+        <a href="planner.html">Planner</a>
+        <a href="credits.html">Credits</a>
         <a href="contact.html">Contact</a>
     </nav>
+
+    <div class="header-buttons">
+        <button class="btn btn-outline small-btn"
+                onclick="openModal('login')">Login</button>
+        <button class="btn small-btn"
+                onclick="openModal('register')">Sign Up</button>
+    </div>
 </header>
 
 <main>
