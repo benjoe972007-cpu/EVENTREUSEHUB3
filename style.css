@@ -1,116 +1,224 @@
-/* Event Reuse Hub - Shared Website Design */
+/* Event Reuse Hub - Modern Shared Website Design */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --pink: #e98ab5;
+    --dark-pink: #c34c85;
+    --light-pink: #fff0f6;
+    --green: #548b68;
+    --light-green: #eaf5ed;
+    --white: #ffffff;
+    --text: #39443d;
+}
 
 * {
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #fff8fb;
-    color: #333333;
-    line-height: 1.6;
+html {
+    scroll-behavior: smooth;
 }
 
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #fffafd;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* Header */
+
 header {
-    background-color: #e98ab5;
+    background: linear-gradient(120deg, #e98ab5, #f5b7cf, #a8d5b5);
     color: white;
     text-align: center;
-    padding: 20px 10px;
+    padding: 30px 15px;
 }
 
 header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
     margin: 5px;
 }
 
 header p {
     margin: 5px;
+    font-weight: 500;
 }
 
+/* Navigation */
+
 nav {
-    margin-top: 15px;
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
 }
 
 nav a {
-    color: white;
+    color: #ffffff;
     text-decoration: none;
     display: inline-block;
-    padding: 8px 10px;
-    margin: 3px;
-    border-radius: 5px;
-    font-weight: bold;
+    padding: 9px 13px;
+    margin: 2px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
 }
 
 nav a:hover {
-    background-color: #c34c85;
+    background: white;
+    color: var(--green);
 }
 
+/* Main content */
+
 main {
-    max-width: 1100px;
+    max-width: 1150px;
     margin: auto;
-    padding: 25px 18px;
+    padding: 30px 20px;
 }
 
 h2, h3 {
-    color: #c34c85;
+    color: var(--green);
+    font-weight: 700;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
 }
 
 section, .card, .section {
-    background-color: white;
-    padding: 18px;
-    margin: 18px 0;
-    border-radius: 12px;
+    background: white;
+    padding: 24px;
+    margin: 22px 0;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(80, 110, 85, 0.08);
+    border: 1px solid #f5e8ed;
 }
 
+/* Alternate section colours */
+
+section:nth-of-type(even) {
+    background: var(--light-green);
+}
+
+/* Buttons */
+
 button {
-    background-color: #e98ab5;
+    background: var(--green);
     color: white;
     border: none;
-    padding: 12px 20px;
-    border-radius: 6px;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 button:hover {
-    background-color: #c34c85;
+    background: var(--dark-pink);
+    transform: translateY(-2px);
 }
+
+/* Links */
+
+a {
+    color: var(--dark-pink);
+}
+
+/* Forms */
 
 input, textarea, select {
     max-width: 100%;
-    padding: 10px;
-    border: 1px solid #dddddd;
-    border-radius: 5px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8e6da;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    margin: 6px 0;
 }
+
+/* Images */
 
 img {
     max-width: 100%;
     height: auto;
+    border-radius: 12px;
 }
 
+/* Tables */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: var(--green);
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border: 1px solid #e8eee9;
+}
+
+/* Footer */
+
 footer {
-    background-color: #e98ab5;
+    background: linear-gradient(120deg, #548b68, #e98ab5);
     color: white;
     text-align: center;
-    padding: 18px;
-    margin-top: 30px;
+    padding: 22px;
+    margin-top: 35px;
 }
+
+/* Mobile design */
 
 @media (max-width: 600px) {
     header {
-        padding: 15px 8px;
+        padding: 22px 10px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 3px;
     }
 
     nav a {
-        padding: 7px;
-        font-size: 14px;
+        padding: 7px 9px;
+        font-size: 12px;
     }
 
     main {
         padding: 15px 12px;
     }
 
+    section, .card, .section {
+        padding: 17px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
     table {
-        font-size: 13px;
+        font-size: 12px;
+        display: block;
+        overflow-x: auto;
     }
 }
