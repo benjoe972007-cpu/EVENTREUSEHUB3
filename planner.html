@@ -1,1 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Planner | Event Reuse Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8fb;
+            margin: 0;
+            color: #333;
+        }
+        header {
+            background: #e98ab5;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 7px;
+            display: inline-block;
+        }
+        main {
+            max-width: 850px;
+            margin: auto;
+            padding: 20px;
+        }
+        h2, h3 { color: #c34c85; }
+        .section {
+            background: white;
+            padding: 18px;
+            margin: 18px 0;
+            border-radius: 12px;
+        }
+        input, select {
+            padding: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 8px 0 15px;
+        }
+        button {
+            background: #e98ab5;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        footer {
+            background: #e98ab5;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
 
+<header>
+    <h1>Event Reuse Hub</h1>
+    <p>Celebrate More. Waste Less.</p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="items.html">Browse Items</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="why-us.html">Why Choose Us</a>
+        <a href="planner.html">Event Planner</a>
+        <a href="credits.html">Reuse Credits</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Event-Based Decoration Planner</h2>
+    <p>
+        Plan your event and identify the decorations and materials
+        you may need. Event Reuse Hub aims to make reusable event
+        decorations easier to organise.
+    </p>
+
+    <div class="section">
+        <h3>Plan Your Event</h3>
+
+        <label>Event Type</label>
+        <select id="eventType">
+            <option>Wedding</option>
+            <option>Birthday</option>
+            <option>Religious Function</option>
+            <option>School Event</option>
+            <option>Other</option>
+        </select>
+
+        <label>Event Date</label>
+        <input type="date" id="eventDate">
+
+        <label>Number of Guests</label>
+        <input type="number" id="guests" min="1"
+               placeholder="Enter estimated guest number">
+
+        <h3>Decoration Requirements</h3>
+
+        <label><input type="checkbox" class="item"> Flowers</label><br>
+        <label><input type="checkbox" class="item"> Table Decorations</label><br>
+        <label><input type="checkbox" class="item"> Backdrop and Stage Decorations</label><br>
+        <label><input type="checkbox" class="item"> Lighting</label><br>
+        <label><input type="checkbox" class="item"> Chairs and Covers</label><br>
+        <label><input type="checkbox" class="item"> Welcome Board</label><br>
+        <label><input type="checkbox" class="item"> Other Decorations</label><br><br>
+
+        <button onclick="makePlan()">Create My Event Plan</button>
+
+        <div id="result"></div>
+    </div>
+
+    <div class="section">
+        <h3>Complete Event Kit Builder</h3>
+        <p>
+            This proposed feature helps users organise different
+            decoration requirements as one event kit instead of
+            searching for each item separately.
+        </p>
+        <ul>
+            <li>Stage and backdrop decorations</li>
+            <li>Table decorations</li>
+            <li>Flowers and decorative items</li>
+            <li>Lighting and accessories</li>
+            <li>Welcome boards and signs</li>
+        </ul>
+        <p>
+            Items may be available from different owners.
+            Users can coordinate with owners to arrange a complete kit.
+        </p>
+    </div>
+
+    <p><strong>Note:</strong> This is a student concept demonstration.
+    The planner does not make bookings or contact item owners.</p>
+</main>
+
+<footer>
+    <p>Event Reuse Hub – Student Concept Website</p>
+    <p>Celebrate More. Waste Less.</p>
+</footer>
+
+<script>
+function makePlan() {
+    const event = document.getElementById("eventType").value;
+    const date = document.getElementById("eventDate").value;
+    const guests = document.getElementById("guests").value;
+
+    const selected = document.querySelectorAll(".item:checked");
+    let list = "";
+
+    selected.forEach(function(item) {
+        list += "<li>" + item.parentElement.textContent.trim() + "</li>";
+    });
+
+    if (!date || !guests || Number(guests) < 1) {
+        document.getElementById("result").innerHTML =
+            "<p>Please enter the event date and a valid guest number.</p>";
+        return;
+    }
+
+    if (selected.length === 0) {
+        list = "<li>No decorations selected yet.</li>";
+    }
+
+    document.getElementById("result").innerHTML =
+        "<h3>Your Event Plan</h3>" +
+        "<p>Event: " + event + "</p>" +
+        "<p>Date: " + date + "</p>" +
+        "<p>Estimated guests: " + guests + "</p>" +
+        "<p>Selected requirements:</p><ul>" + list + "</ul>" +
+        "<p>This plan is displayed only in this browser session.</p>";
+}
+</script>
+
+</body>
+</html>
