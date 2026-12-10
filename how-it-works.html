@@ -1,17 +1,382 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How It Works | Event Reuse Hub</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works | Event Reuse Hub</title>
+
+<style>
+:root {
+    --pink: #e98aaf;
+    --dark-pink: #c95685;
+    --light-pink: #fff0f5;
+    --white: #ffffff;
+    --dark: #30252b;
+    --grey: #777078;
+    --border: #f0dce5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffafa;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+header {
+    background: white;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #00000010;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.logo span {
+    color: var(--dark-pink);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--dark-pink);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--dark-pink);
+    color: white;
+    padding: 12px 23px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #ad3e6c;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.hero {
+    background: var(--light-pink);
+    padding: 55px 6%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.hero img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: var(--grey);
+    margin-bottom: 22px;
+}
+
+section {
+    padding: 55px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 12px;
+    color: var(--dark-pink);
+    font-size: 30px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--grey);
+    margin-bottom: 30px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.step-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.step-card img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+}
+
+.step-content {
+    padding: 20px;
+}
+
+.step-number {
+    background: var(--pink);
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.step-card h3 {
+    color: var(--dark-pink);
+    margin-bottom: 8px;
+}
+
+.step-card p {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.info-card h3 {
+    color: var(--dark-pink);
+    margin-bottom: 12px;
+}
+
+.info-card ul {
+    padding-left: 20px;
+    color: var(--grey);
+}
+
+.info-card li {
+    margin-bottom: 9px;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.option {
+    background: var(--light-pink);
+    border: 1px solid var(--border);
+    padding: 22px 12px;
+    text-align: center;
+    border-radius: 14px;
+}
+
+.option .symbol {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.option h3 {
+    color: var(--dark-pink);
+}
+
+.journey {
+    background: var(--light-pink);
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+}
+
+.journey-flow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.journey-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    min-width: 145px;
+    font-weight: bold;
+    color: var(--dark-pink);
+}
+
+.arrow {
+    color: var(--dark-pink);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.benefit {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: white;
+    text-align: center;
+}
+
+.benefit h3 {
+    color: var(--dark-pink);
+    margin-bottom: 8px;
+}
+
+.benefit p {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+.notice {
+    background: #fff0f5;
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--grey);
+    margin-top: 35px;
+}
+
+footer {
+    background: #30252b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer span {
+    color: #f3a8c5;
+}
+
+@media(max-width: 900px) {
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .steps,
+    .two-columns,
+    .options,
+    .benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .hero img {
+        height: 230px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+}
+</style>
 </head>
+
 <body>
 
 <header>
     <div class="logo">
-        <img src="event%20reuse%20hub%20logo.jpeg" alt="Logo">
-        Event Reuse <span>Hub.</span>
+        <img src="event%20reuse%20hub%20logo.jpeg" alt="Event Reuse Hub Logo">
+        <div>Event Reuse <span>Hub.</span></div>
     </div>
 
     <nav>
@@ -23,6 +388,21 @@
         <a href="credits.html">Credits</a>
         <a href="contact.html">Contact</a>
     </nav>
+</header>
+<header>
+ <div class="logo">
+    <img src="event reuse hub logo.jpeg" alt="Logo">
+    Event Reuse <span>Hub.</span>
+</div>
+    <nav>
+    <a href="index.html">Home</a>
+    <a href="items.html">Browse Items</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="why-us.html">Why Choose Us</a>
+    <a href="planner.html">Planner</a>
+    <a href="credits.html">Credits</a>
+    <a href="contact.html">Contact</a>
+</nav>
 
     <div class="header-buttons">
         <button class="btn btn-outline small-btn"
@@ -31,25 +411,235 @@
                 onclick="openModal('register')">Sign Up</button>
     </div>
 </header>
-<main>
-    <h2>How Event Reuse Hub Works</h2>
-    <p>Our concept makes it easier to find and reuse event decorations.</p>
+<!-- HERO -->
 
-    <h3>1. Explore</h3>
-    <p>Browse reusable decorations and event materials.</p>
+<div class="hero">
+    <div>
+        <h1>How Does Event Reuse Hub Work?</h1>
+        <p>
+            Event Reuse Hub is a proposed platform that helps people
+            find, share and reuse decorations and materials for different
+            events. Instead of buying everything new, people can explore
+            reusable items and connect with their owners.
+        </p>
+        <a href="items.html" class="btn">Explore Items</a>
+    </div>
 
-    <h3>2. Connect</h3>
-    <p>Contact the owner to discuss availability and rental or sharing conditions.</p>
+    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80"
+         alt="Beautiful decorated event hall">
+</div>
 
-    <h3>3. Reuse</h3>
-    <p>Use the decorations for your event instead of buying everything new.</p>
+<!-- FOUR STEPS -->
 
-    <h3>4. Return and Share</h3>
-    <p>Return rented items according to the agreed conditions so others can reuse them.</p>
-</main>
+<section>
+    <div class="container">
+        <h2 class="section-title">Four Simple Steps</h2>
+        <p class="section-subtitle">
+            A simple process to give event decorations another use.
+        </p>
+
+        <div class="steps">
+
+            <div class="step-card">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80"
+                     alt="Event celebration">
+                <div class="step-content">
+                    <div class="step-number">1</div>
+                    <h3>Explore Items</h3>
+                    <p>
+                        Browse different reusable decorations and
+                        materials suitable for your event.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80"
+                     alt="People organising an event">
+                <div class="step-content">
+                    <div class="step-number">2</div>
+                    <h3>Connect with Owners</h3>
+                    <p>
+                        Find suitable items and contact their owners
+                        to discuss availability and arrangements.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=700&q=80"
+                     alt="Event table decorations">
+                <div class="step-content">
+                    <div class="step-number">3</div>
+                    <h3>Arrange and Reuse</h3>
+                    <p>
+                        Agree on the sharing or rental arrangements
+                        and use the items for your celebration.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=700&q=80"
+                     alt="Wedding celebration">
+                <div class="step-content">
+                    <div class="step-number">4</div>
+                    <h3>Return and Share Again</h3>
+                    <p>
+                        After the event, return rented items as agreed
+                        or make reusable items available for others.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOR OWNERS AND CUSTOMERS -->
+
+<section style="background:#fff0f5;">
+    <div class="container">
+        <h2 class="section-title">Who Can Use the Platform?</h2>
+        <p class="section-subtitle">
+            Event Reuse Hub connects people who have items with people who need them.
+        </p>
+
+        <div class="two-columns">
+
+            <div class="info-card">
+                <h3>For Item Owners</h3>
+                <ul>
+                    <li>Identify decorations and materials that are not being used.</li>
+                    <li>List reusable items on the proposed platform.</li>
+                    <li>Choose whether to rent, share, sell or donate items.</li>
+                    <li>Connect with people interested in reusing them.</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>For Event Organisers</h3>
+                <ul>
+                    <li>Explore items for different event types.</li>
+                    <li>Compare available options.</li>
+                    <li>Contact item owners to discuss arrangements.</li>
+                    <li>Reuse decorations instead of buying everything new.</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- REUSE OPTIONS -->
+
+<section>
+    <div class="container">
+        <h2 class="section-title">Four Ways to Reuse</h2>
+        <p class="section-subtitle">
+            Owners can choose how they want to make their items available.
+        </p>
+
+        <div class="options">
+
+            <div class="option">
+                <div class="symbol">🔄</div>
+                <h3>Rent</h3>
+                <p>Allow others to use items for an agreed period.</p>
+            </div>
+
+            <div class="option">
+                <div class="symbol">🤝</div>
+                <h3>Share</h3>
+                <p>Share reusable decorations with other event organisers.</p>
+            </div>
+
+            <div class="option">
+                <div class="symbol">🏷️</div>
+                <h3>Sell</h3>
+                <p>Offer unwanted decorations to someone who needs them.</p>
+            </div>
+
+            <div class="option">
+                <div class="symbol">🎁</div>
+                <h3>Donate</h3>
+                <p>Give reusable items to people or organisations.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- VISUAL JOURNEY -->
+
+<section style="background:#fff0f5;">
+    <div class="container">
+        <div class="journey">
+            <h2 class="section-title">The Reuse Journey</h2>
+            <p>See how one unused decoration can become useful again.</p>
+
+            <div class="journey-flow">
+                <div class="journey-item">Unused Items</div>
+                <div class="arrow">➜</div>
+                <div class="journey-item">Online Listing</div>
+                <div class="arrow">➜</div>
+                <div class="journey-item">Owner Connection</div>
+                <div class="arrow">➜</div>
+                <div class="journey-item">New Celebration</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BENEFITS -->
+
+<section>
+    <div class="container">
+        <h2 class="section-title">Why This Process Matters</h2>
+        <p class="section-subtitle">
+            Reusing event materials can create benefits for people and communities.
+        </p>
+
+        <div class="benefits">
+
+            <div class="benefit">
+                <h3>♻️ Less Waste</h3>
+                <p>
+                    Encourages people to reuse decorations instead of
+                    throwing away usable materials.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <h3>💰 Potential Savings</h3>
+                <p>
+                    Reusing or sharing items may reduce the need
+                    to purchase new decorations.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <h3>🤝 Community Support</h3>
+                <p>
+                    Connects families, schools, organisations and
+                    event planners through sharing.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="notice">
+            <strong>Student Project Concept:</strong>
+            Event Reuse Hub is a proposed business idea created for an assignment.
+            It is not currently a live booking or rental service.
+        </div>
+    </div>
+</section>
 
 <footer>
-    <p>Event Reuse Hub – Student Concept Website</p>
+    <h3>Event Reuse <span>Hub.</span></h3>
+    <p>Celebrate More. Waste Less.</p>
+    <p>Give your decorations a second celebration!</p>
 </footer>
 
 </body>
