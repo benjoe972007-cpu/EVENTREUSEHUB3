@@ -222,3 +222,69 @@ footer {
         overflow-x: auto;
     }
 }
+/* Header with logo */
+
+header {
+    background: white;
+    color: #39443d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 15px 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 700;
+    color: #548b68;
+}
+
+.logo span {
+    color: #c34c85;
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+}
+
+header nav a {
+    color: #39443d;
+}
+
+header nav a:hover {
+    background: #eaf5ed;
+    color: #c34c85;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    header nav {
+        justify-content: center;
+    }
+}
