@@ -1,68 +1,343 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Event Planner | Event Reuse Hub</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #fff8fb;
-            margin: 0;
-            color: #333;
-        }
-        header {
-            background: #e98ab5;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 7px;
-            display: inline-block;
-        }
-        main {
-            max-width: 850px;
-            margin: auto;
-            padding: 20px;
-        }
-        h2, h3 { color: #c34c85; }
-        .section {
-            background: white;
-            padding: 18px;
-            margin: 18px 0;
-            border-radius: 12px;
-        }
-        input, select {
-            padding: 10px;
-            width: 100%;
-            box-sizing: border-box;
-            margin: 8px 0 15px;
-        }
-        button {
-            background: #e98ab5;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        footer {
-            background: #e98ab5;
-            color: white;
-            text-align: center;
-            padding: 15px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Planner | Event Reuse Hub</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff8fb;
+    color: #39443d;
+    line-height: 1.6;
+}
+
+header {
+    background: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #548b68;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #c34c85;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #39443d;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #c34c85;
+}
+
+.hero {
+    background: linear-gradient(120deg, #c34c85, #548b68);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin: 0 0 10px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 17px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+h2 {
+    color: #c34c85;
+    text-align: center;
+}
+
+.intro {
+    text-align: center;
+    max-width: 750px;
+    margin: 10px auto 25px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0 40px;
+}
+
+.gallery-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.gallery-card div {
+    padding: 12px;
+    text-align: center;
+}
+
+.gallery-card h3 {
+    color: #548b68;
+    margin: 5px;
+}
+
+.planner-box {
+    background: white;
+    border: 3px solid #e98ab5;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 18px #00000010;
+}
+
+.form-heading {
+    background: #fff0f6;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-heading h2 {
+    margin: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.field label {
+    font-weight: bold;
+    color: #548b68;
+    margin-bottom: 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #e5c4d3;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fffafd;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #70a982;
+    border-color: #70a982;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+fieldset {
+    border: 2px solid #a9cdb1;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 22px 0;
+}
+
+legend {
+    color: #548b68;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.check-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #eaf5ed;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.check-option input {
+    width: auto;
+}
+
+.demo-button {
+    display: block;
+    width: 100%;
+    background: #c34c85;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 9px;
+    margin-top: 20px;
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+.notice {
+    background: #fff0f6;
+    border-left: 5px solid #c34c85;
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 18px;
+}
+
+.tips {
+    background: #eaf5ed;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 35px 0;
+}
+
+.tip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.tip {
+    background: white;
+    border-radius: 12px;
+    padding: 17px;
+    text-align: center;
+}
+
+.tip h3 {
+    color: #548b68;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.step {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    border-bottom: 4px solid #e98ab5;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.step:nth-child(even) {
+    border-bottom-color: #70a982;
+}
+
+.step strong {
+    display: block;
+    color: #c34c85;
+    font-size: 22px;
+}
+
+footer {
+    background: #548b68;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 35px;
+}
+
+@media(max-width: 700px) {
+    header {
+        justify-content: center;
+    }
+
+    .gallery, .tip-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+
+@media(max-width: 450px) {
+    .gallery, .tip-grid, .form-grid, .check-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .planner-box {
+        padding: 15px;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <header>
     <div class="logo">
-        <img src="event%20reuse%20hub%20logo.jpeg" alt="Logo">
+        <img src="event%20reuse%20hub%20logo.jpeg" alt="Event Reuse Hub Logo">
         Event Reuse <span>Hub.</span>
     </div>
 
@@ -75,119 +350,221 @@
         <a href="credits.html">Credits</a>
         <a href="contact.html">Contact</a>
     </nav>
-
-    <div class="header-buttons">
-        <button class="btn btn-outline small-btn"
-                onclick="openModal('login')">Login</button>
-        <button class="btn small-btn"
-                onclick="openModal('register')">Sign Up</button>
-    </div>
 </header>
 
+<section class="hero">
+    <h1>Plan Your Perfect Event!</h1>
+    <p>
+        Start with your event idea. Explore reusable decorations
+        and think about what you need for your celebration.
+    </p>
+</section>
 
 <main>
-    <h2>Event-Based Decoration Planner</h2>
-    <p>
-        Plan your event and identify the decorations and materials
-        you may need. Event Reuse Hub aims to make reusable event
-        decorations easier to organise.
-    </p>
 
-    <div class="section">
-        <h3>Plan Your Event</h3>
-
-        <label>Event Type</label>
-        <select id="eventType">
-            <option>Wedding</option>
-            <option>Birthday</option>
-            <option>Religious Function</option>
-            <option>School Event</option>
-            <option>Other</option>
-        </select>
-
-        <label>Event Date</label>
-        <input type="date" id="eventDate">
-
-        <label>Number of Guests</label>
-        <input type="number" id="guests" min="1"
-               placeholder="Enter estimated guest number">
-
-        <h3>Decoration Requirements</h3>
-
-        <label><input type="checkbox" class="item"> Flowers</label><br>
-        <label><input type="checkbox" class="item"> Table Decorations</label><br>
-        <label><input type="checkbox" class="item"> Backdrop and Stage Decorations</label><br>
-        <label><input type="checkbox" class="item"> Lighting</label><br>
-        <label><input type="checkbox" class="item"> Chairs and Covers</label><br>
-        <label><input type="checkbox" class="item"> Welcome Board</label><br>
-        <label><input type="checkbox" class="item"> Other Decorations</label><br><br>
-
-        <button onclick="makePlan()">Create My Event Plan</button>
-
-        <div id="result"></div>
-    </div>
-
-    <div class="section">
-        <h3>Complete Event Kit Builder</h3>
-        <p>
-            This proposed feature helps users organise different
-            decoration requirements as one event kit instead of
-            searching for each item separately.
+    <section>
+        <h2>Get Inspired</h2>
+        <p class="intro">
+            Every celebration is different. Explore these event styles
+            before planning your decoration needs.
         </p>
-        <ul>
-            <li>Stage and backdrop decorations</li>
-            <li>Table decorations</li>
-            <li>Flowers and decorative items</li>
-            <li>Lighting and accessories</li>
-            <li>Welcome boards and signs</li>
-        </ul>
-        <p>
-            Items may be available from different owners.
-            Users can coordinate with owners to arrange a complete kit.
-        </p>
-    </div>
 
-    <p><strong>Note:</strong> This is a student concept demonstration.
-    The planner does not make bookings or contact item owners.</p>
+        <div class="gallery">
+
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700"
+                alt="Wedding decoration">
+                <div>
+                    <h3>Wedding Events</h3>
+                    <p>Floral decorations, table settings and backdrops.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700"
+                alt="Birthday party decorations">
+                <div>
+                    <h3>Birthday Parties</h3>
+                    <p>Balloons, banners and colourful party decorations.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=700"
+                alt="Decorated celebration">
+                <div>
+                    <h3>Special Functions</h3>
+                    <p>Decorations for school and religious celebrations.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="form-heading">
+            <h2>🎉 Event Planning Form</h2>
+            <p>Tell us about the event you are planning.</p>
+        </div>
+
+        <div class="planner-box">
+
+            <form onsubmit="return false;">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="event">1. Type of Event</label>
+                        <select id="event">
+                            <option value="">Select your event</option>
+                            <option>Wedding</option>
+                            <option>Birthday Party</option>
+                            <option>School Event</option>
+                            <option>Religious Function</option>
+                            <option>Other Celebration</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="date">2. Event Date</label>
+                        <input type="date" id="date">
+                    </div>
+
+                    <div class="field">
+                        <label for="guests">3. Expected Guests</label>
+                        <input type="number" id="guests" min="1"
+                        placeholder="e.g. 100">
+                    </div>
+
+                    <div class="field">
+                        <label for="budget">4. Estimated Budget (LKR)</label>
+                        <input type="number" id="budget" min="0"
+                        placeholder="e.g. 50000">
+                    </div>
+
+                    <div class="field full">
+                        <label for="location">5. Event Location</label>
+                        <input type="text" id="location"
+                        placeholder="Enter your event location">
+                    </div>
+
+                </div>
+
+                <fieldset>
+                    <legend>6. What Decorations Do You Need?</legend>
+
+                    <div class="check-grid">
+
+                        <label class="check-option">
+                            <input type="checkbox"> Flowers
+                        </label>
+
+                        <label class="check-option">
+                            <input type="checkbox"> Table Decorations
+                        </label>
+
+                        <label class="check-option">
+                            <input type="checkbox"> Backdrops
+                        </label>
+
+                        <label class="check-option">
+                            <input type="checkbox"> Chairs and Covers
+                        </label>
+
+                        <label class="check-option">
+                            <input type="checkbox"> Lighting
+                        </label>
+
+                        <label class="check-option">
+                            <input type="checkbox"> Balloons and Banners
+                        </label>
+
+                    </div>
+                </fieldset>
+
+                <div class="field">
+                    <label for="extra">7. Additional Requirements</label>
+                    <textarea id="extra" rows="4"
+                    placeholder="Describe any other decoration needs..."></textarea>
+                </div>
+
+                <button class="demo-button" type="button" disabled>
+                    Planning Form Demo
+                </button>
+
+                <div class="notice">
+                    <strong>Demo Notice:</strong>
+                    This is a sample planning form for the student project.
+                    It does not submit, save or send information.
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+    <section class="tips">
+        <h2>Smart Event Planning Tips</h2>
+
+        <div class="tip-grid">
+
+            <div class="tip">
+                <h3>♻️ Reuse First</h3>
+                <p>Check whether decorations can be reused before buying new items.</p>
+            </div>
+
+            <div class="tip">
+                <h3>💰 Plan Your Budget</h3>
+                <p>Decide how much you can spend on event materials.</p>
+            </div>
+
+            <div class="tip">
+                <h3>📦 Coordinate Items</h3>
+                <p>Think about the different items and owners needed for your event.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2>Your Event Planning Journey</h2>
+        <p class="intro">
+            A simple process to help organise your decoration requirements.
+        </p>
+
+        <div class="steps">
+            <div class="step">
+                <strong>01</strong>
+                <h3>Choose</h3>
+                <p>Select your event type.</p>
+            </div>
+
+            <div class="step">
+                <strong>02</strong>
+                <h3>Plan</h3>
+                <p>Identify your decoration needs.</p>
+            </div>
+
+            <div class="step">
+                <strong>03</strong>
+                <h3>Explore</h3>
+                <p>Look for reusable items.</p>
+            </div>
+
+            <div class="step">
+                <strong>04</strong>
+                <h3>Reuse</h3>
+                <p>Make better use of available resources.</p>
+            </div>
+        </div>
+    </section>
+
 </main>
 
 <footer>
-    <p>Event Reuse Hub – Student Concept Website</p>
+    <p><strong>Event Reuse Hub</strong></p>
     <p>Celebrate More. Waste Less.</p>
+    <p>Student Business Concept | Not a Live Service</p>
 </footer>
-
-<script>
-function makePlan() {
-    const event = document.getElementById("eventType").value;
-    const date = document.getElementById("eventDate").value;
-    const guests = document.getElementById("guests").value;
-
-    const selected = document.querySelectorAll(".item:checked");
-    let list = "";
-
-    selected.forEach(function(item) {
-        list += "<li>" + item.parentElement.textContent.trim() + "</li>";
-    });
-
-    if (!date || !guests || Number(guests) < 1) {
-        document.getElementById("result").innerHTML =
-            "<p>Please enter the event date and a valid guest number.</p>";
-        return;
-    }
-
-    if (selected.length === 0) {
-        list = "<li>No decorations selected yet.</li>";
-    }
-
-    document.getElementById("result").innerHTML =
-        "<h3>Your Event Plan</h3>" +
-        "<p>Event: " + event + "</p>" +
-        "<p>Date: " + date + "</p>" +
-        "<p>Estimated guests: " + guests + "</p>" +
-        "<p>Selected requirements:</p><ul>" + list + "</ul>" +
-        "<p>This plan is displayed only in this browser session.</p>";
-}
-</script>
 
 </body>
 </html>
